@@ -1,266 +1,819 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:101827,35:2563eb,70:7c3aed,100:06b6d4&text=ORANGEHRM%20AUTOMATION&fontSize=38&fontColor=ffffff&fontAlignY=38&desc=Enterprise%20UI%20%2B%20API%20Quality%20Engineering&descAlignY=59&animation=fadeIn" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:070B1A,20:111C3A,45:155E75,70:4F46E5,100:9333EA&text=ORANGEHRM%20QUALITY%20ENGINEERING&fontSize=34&fontColor=FFFFFF&fontAlignY=37&desc=PLAYWRIGHT%20%E2%80%A2%20PYTHON%20%E2%80%A2%20PYTEST%20%E2%80%A2%20ALLURE&descSize=16&descAlignY=58&animation=fadeIn" width="100%" alt="Animated OrangeHRM Quality Engineering banner"/>
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Playwright](https://img.shields.io/badge/Playwright-Python-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/python/)
-[![Pytest](https://img.shields.io/badge/Pytest-Test%20Runner-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org)
-[![Allure](https://img.shields.io/badge/Allure-Reporting-FF6A00)](https://allurereport.org/)
-[![CI](https://github.com/SanFlash/orangeHRM/actions/workflows/ci.yml/badge.svg)](https://github.com/SanFlash/orangeHRM/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=2600&pause=850&color=67E8F9&center=true&vCenter=true&width=900&height=55&lines=Engineering+reliable+HRMS+test+automation.;From+business+workflow+to+browser+evidence.;Playwright+Python+%7C+Page+Objects+%7C+Allure.;Designed+for+maintainability%2C+traceability+and+scale." alt="Animated project tagline"/>
 
-**An evidence-driven, extensible automation framework for OrangeHRM.**
+<p>
+<a href="https://github.com/SanFlash/orangeHRM/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SanFlash/orangeHRM/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%20PIPELINE" alt="CI status"/></a>
+<img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+<img src="https://img.shields.io/badge/Playwright-Python-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright"/>
+<img src="https://img.shields.io/badge/pytest-Test%20Orchestration-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"/>
+<img src="https://img.shields.io/badge/Allure-Evidence%20Reporting-FF6A00?style=for-the-badge" alt="Allure"/>
+</p>
 
-[Architecture](#architecture) · [Coverage](#coverage-strategy) · [Quick start](#quick-start) · [Allure](#allure-reporting)
+**An extensible, business-oriented UI automation foundation for OrangeHRM.**
+
+[Overview](#-executive-overview) · [Architecture](#-solution-architecture) · [Coverage](#-functional-coverage-model) · [Setup](#-getting-started) · [Allure](#-allure-reporting--test-observability) · [Engineering](#-engineering-governance)
 
 </div>
 
 ---
 
-## Mission
+## ✦ Executive overview
 
-A production-minded QA automation platform combining Playwright Python, pytest, Page Object Model, business workflows, reusable API utilities, isolated test data, failure diagnostics, and Allure reporting.
+OrangeHRM is a modular Human Resource Management System. Testing it well requires more than validating that a page opens or a button can be clicked. Employee records, permissions, leave balances, approval chains, recruitment states, attendance rules, and audit-sensitive actions must behave consistently across roles and workflows.
 
-> **Scope note:** OrangeHRM deployments differ by version, edition, enabled modules, permissions, and customizations. This framework targets the public demo by default. Calibrate selectors and workflows against your authorized tenant before using this as a release gate.
+This repository establishes a **Python + Playwright + pytest automation platform** around those business capabilities. It is structured to grow into a full regression system while keeping tests readable, isolated, diagnosable, and suitable for CI execution.
 
-## Framework at a glance
+### Engineering objectives
+
+| Objective | Engineering approach |
+|---|---|
+| Business-readable tests | Tests express business intent; workflows orchestrate user journeys |
+| Maintainable UI automation | Page Object Model, reusable components, semantic locators |
+| Deterministic execution | Per-test browser contexts, generated test data, explicit preconditions |
+| Actionable failures | Allure steps, screenshots, Playwright traces, useful logs |
+| Environment portability | Typed environment configuration; no credentials in source |
+| Controlled delivery | Test markers, risk-based suites, GitHub Actions |
+| Future extensibility | API client, data factories, documented module coverage strategy |
+
+### Current implementation versus target scope
+
+This is an important distinction for trustworthy QA reporting:
+
+- **Implemented foundation:** configuration, Playwright browser fixtures, login/dashboard/PIM/Leave page objects, authentication workflow, basic smoke/negative checks, Allure pytest integration, screenshot and trace failure hooks, API client utility, Faker data factory, GitHub Actions smoke workflow, test strategy and case catalog.
+- **Planned expansion:** full CRUD and lifecycle automation across every OrangeHRM module, complete role matrix, API contract suite, cross-browser suite, accessibility/performance baselines, and production-grade test data cleanup.
+- A scenario listed in the coverage matrix is **not automatically an implemented or passing test**. Only actual test code and recorded execution results establish that.
+
+> **Target environment:** the public OrangeHRM demo URL is the default. OrangeHRM versions, editions, enabled modules, permissions, and customizations differ. Verify every workflow against the target tenant before making it a release gate. Shared public demo data is not a safe environment for destructive or parallel CRUD testing.
+
+---
+
+## ◈ Framework capability map
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Page+Object+Model+%2B+Workflow+Layer;UI+and+API+Quality+Checks;Allure+Steps%2C+Evidence+and+History;CI+Ready+%7C+Configurable+%7C+Extensible" alt="Animated framework capabilities" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=16&duration=2200&pause=700&color=A5B4FC&center=true&vCenter=true&width=850&height=45&lines=TEST+DESIGN+%E2%86%92+WORKFLOW+%E2%86%92+PAGE+OBJECT;BROWSER+EXECUTION+%E2%86%92+ASSERTIONS+%E2%86%92+EVIDENCE;ALLURE+RESULTS+%E2%86%92+REPORT+%E2%86%92+ENGINEERING+DECISION" alt="Animated test lifecycle"/>
 </div>
 
-| Capability | Implementation |
-|---|---|
-| Browser | Playwright Python; Chromium by default |
-| Test runner | pytest, markers, fixtures, parametrization |
-| Design | Page objects + business workflow layer |
-| Reporting | Allure steps, labels, attachments |
-| Diagnostics | Screenshot on failure; trace/video extension points |
-| Configuration | Environment variables + .env |
-| CI | GitHub Actions |
+| Layer | Responsibility | Current status |
+|---|---|---|
+| Test layer | Scenario intent, preconditions, assertions, severity | Foundation |
+| Workflow layer | Reusable business journeys | Authentication workflow |
+| Page layer | Locators and UI interactions | Login, Dashboard, PIM, Leave |
+| Core layer | Browser lifecycle, configuration, shared behavior | Base page and fixtures |
+| Data layer | Unique test data creation | Faker employee data factory |
+| API layer | HTTP client foundation | Basic requests session client |
+| Reporting layer | Allure metadata, steps and failure evidence | Configured |
+| CI layer | Automated installation, smoke execution, artifacts | GitHub Actions workflow |
 
-## Architecture
+---
+
+## 🏛️ Solution architecture
+
+The framework follows a layered design. Each layer has a defined contract, which prevents test cases from becoming a large collection of selectors and repeated browser commands.
 
 ```mermaid
-flowchart TD
-    A[pytest suites] --> B[Business workflows]
-    B --> C[Page objects]
-    C --> D[Playwright browser]
-    B --> E[API client]
-    D --> F[OrangeHRM UI]
-    E --> G[OrangeHRM API]
-    H[Environment config] --> A
-    I[Test data factories] --> B
-    A --> J[Allure metadata and steps]
-    D --> K[Screenshots / traces]
-    J --> L[Allure results]
-    K --> L
-    L --> M[HTML report]
+flowchart TB
+    subgraph ENTRY["QUALITY GATES"]
+      PR["Pull Request"] --> PY["pytest + markers"]
+      NIGHT["Nightly / Scheduled"] --> PY
+      LOCAL["Local Engineer Run"] --> PY
+    end
+
+    subgraph CONFIG["CONFIGURATION & TEST DATA"]
+      ENV["Environment Settings"]
+      FACTORY["Faker / Data Factories"]
+      LOG["Logging Configuration"]
+    end
+
+    subgraph AUTOMATION["AUTOMATION PLATFORM"]
+      TEST["Test Scenarios"]
+      FLOW["Business Workflow Layer"]
+      PAGE["Page Object Layer"]
+      CORE["Core / Shared Components"]
+      API["API Client"]
+      TEST --> FLOW
+      FLOW --> PAGE
+      FLOW --> API
+      PAGE --> CORE
+    end
+
+    subgraph TARGET["SYSTEM UNDER TEST"]
+      WEB["OrangeHRM Web UI"]
+      SERVICE["OrangeHRM APIs"]
+      PAGE --> WEB
+      API --> SERVICE
+    end
+
+    subgraph EVIDENCE["OBSERVABILITY"]
+      ALLURE["Allure Results"]
+      SCREEN["Failure Screenshots"]
+      TRACE["Playwright Traces"]
+      HTML["Allure HTML Report"]
+      TEST --> ALLURE
+      WEB --> SCREEN
+      WEB --> TRACE
+      ALLURE --> HTML
+      SCREEN --> ALLURE
+      TRACE --> ALLURE
+    end
+
+    CONFIG --> TEST
+    PY --> TEST
+    LOG --> TEST
 ```
 
-### Layer ownership
+### 1. Test layer — business intent
 
-- **Tests:** business intent, scenario orchestration, assertions, severity.
-- **Workflows:** multi-page journeys such as employee creation or leave submission.
-- **Pages:** locators and page mechanics; no hidden business logic.
-- **Core:** configuration, browser lifecycle, logging, waits, shared assertions.
-- **API:** HTTP operations and response contracts, independent of UI selectors.
-- **Data:** unique disposable records, no shared mutable data.
-- **Reporting:** meaningful metadata, screenshots, trace, and logs on failure.
+A test should explain *what business behavior is being verified*, not how every locator is found.
 
-## Repository structure
+**Good test responsibilities**
+- Declare a scenario and its risk classification.
+- Set up or request the required user and data.
+- Call the appropriate workflow.
+- Assert observable business outcomes.
+- Attach meaningful Allure labels and links.
+
+**Avoid**
+- Repeating login steps in every test.
+- Writing long locator chains in test functions.
+- Mixing test data creation with UI navigation.
+- Depending on another test having run first.
+- Using a broad assertion that passes even when the wrong record is displayed.
+
+### 2. Workflow layer — business process orchestration
+
+Workflows coordinate multiple pages and services into a user journey. Examples for the planned suite:
+
+- Authenticate as an HR administrator.
+- Create an employee, search for the new record, edit it, and verify persistence.
+- Submit leave as an employee, approve it as a supervisor, then verify the employee's final status and balance.
+- Create a recruitment vacancy and move a candidate through configured stages.
+- Submit a timesheet and verify the manager approval state.
+
+A workflow should be reusable across multiple test scenarios. For example, employee creation can support positive, validation, duplicate-ID, and permission tests.
+
+### 3. Page Object layer — UI contract
+
+Page objects own:
+- Locators based on roles, labels, placeholders, and stable test IDs.
+- Page-level actions such as opening a module or submitting a form.
+- Page readiness checks.
+- Small, reusable UI component behavior.
+
+Page objects should not own:
+- Test case severity.
+- Business test data policy.
+- Cross-role business decisions.
+- Assertions that belong to the complete workflow outcome.
+
+### 4. Core layer — execution infrastructure
+
+The core layer is responsible for browser configuration, timeout policy, reusable page behavior, safe logging, and diagnostics. It should remain independent of OrangeHRM business rules.
+
+### 5. API layer — service-level validation
+
+The API client is a foundation, not a claim that OrangeHRM API coverage is complete. API tests must be built from the API contracts available for the target version and tenant. Do not guess endpoints, payloads, authentication mechanisms, or undocumented internal routes.
+
+### 6. Data layer — isolation and repeatability
+
+Test data should be:
+- Unique per test or run.
+- Clearly identified by a run/test namespace.
+- Disposable in non-production environments.
+- Created through factories/builders rather than scattered literals.
+- Cleaned up when the application and test environment support reliable cleanup.
+
+Never use real employee, applicant, payroll, or other sensitive personal data in test automation.
+
+---
+
+## 🗂️ Repository structure
 
 ```text
 orangeHRM/
-├── config/                  # Typed environment configuration and logging
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml                    # GitHub Actions pipeline
+│
+├── config/
+│   ├── __init__.py
+│   ├── settings.py                   # Typed environment configuration
+│   └── logging_config.py             # Logging defaults
+│
 ├── framework/
-│   ├── core/                # Base page and shared behavior
-│   ├── pages/               # Login, Dashboard, PIM, Leave page objects
-│   ├── workflows/           # Reusable user journeys
-│   ├── api/                 # API client
-│   └── data/                # Unique test data builders
+│   ├── core/
+│   │   └── base_page.py              # Shared page behavior
+│   │
+│   ├── pages/
+│   │   ├── login_page.py             # Authentication UI
+│   │   ├── dashboard_page.py         # Dashboard UI
+│   │   ├── pim_page.py               # PIM navigation primitives
+│   │   └── leave_page.py             # Leave navigation primitives
+│   │
+│   ├── workflows/
+│   │   └── authentication.py         # Login business workflow
+│   │
+│   ├── data/
+│   │   └── factories.py              # Faker-based test data
+│   │
+│   └── api/
+│       └── client.py                  # HTTP client foundation
+│
 ├── tests/
-│   ├── smoke/               # Critical quick checks
-│   ├── regression/          # Functional regression backlog
-│   ├── negative/            # Invalid and boundary paths
-│   ├── api/                 # API contract tests
-│   └── workflows/           # End-to-end journeys
-├── .github/workflows/       # CI pipeline
-├── .env.example
-├── pytest.ini
-├── pyproject.toml
-└── requirements.txt
+│   ├── conftest.py                    # Browser/context/page fixtures
+│   └── smoke/
+│       ├── test_authentication.py     # Login page and auth checks
+│       └── test_navigation.py         # Read-only module navigation
+│
+├── docs/
+│   ├── TEST_STRATEGY.md               # Risk, roles, lifecycle strategy
+│   └── TEST_CASE_CATALOG.md            # Planned scenario catalog
+│
+├── .env.example                       # Safe configuration template
+├── .gitignore
+├── pytest.ini                         # Test discovery and markers
+├── pyproject.toml                     # Project and pytest configuration
+├── requirements.txt                   # Python dependencies
+├── LICENSE
+└── README.md
 ```
 
-## Coverage strategy
+---
 
-This matrix is a **test design backlog**, not a claim that every scenario is already automated. Implemented tests live in `tests/`; tenant-specific cases must be verified before being enabled.
+## 🧭 Functional coverage model
 
-| Domain | Major paths | Minor / negative paths |
+The matrix below is the functional test design target. It intentionally separates **coverage intent** from automated implementation status. Use the detailed [Test Case Catalog](docs/TEST_CASE_CATALOG.md) and [Test Strategy](docs/TEST_STRATEGY.md) as the traceability baseline.
+
+### Coverage by OrangeHRM module
+
+| Module | Primary business flows | Important edge / negative flows |
 |---|---|---|
-| Authentication | valid login, logout, session | invalid credentials, empty fields, refresh, protected routes |
-| Dashboard | landing, widgets, navigation | role-specific visibility, widget failures |
-| Admin / access | users, roles, status | duplicate username, invalid role, least privilege |
-| PIM | employee create, search, edit, details | required fields, duplicate ID, cancel, filters, pagination |
-| Leave | apply, list, approve/reject, cancel | invalid dates, overlap, entitlement, comments, permissions |
-| Time | attendance, timesheets | boundary values, invalid ranges, missing data |
-| Recruitment | vacancies, candidates, hiring stages | required fields, invalid email, duplicates |
-| Performance | reviews, KPIs | thresholds, missing ratings, access controls |
-| Directory | search, employee details | no results, special characters, pagination |
-| Cross-cutting | navigation, responsive checks | console errors, broken links, accessibility spot checks |
+| Authentication | Login, logout, authenticated session | Invalid credentials, empty fields, refresh, expired session, protected routes |
+| Dashboard | Landing page, widgets, module navigation | Role-specific visibility, unavailable widgets, loading failures |
+| Admin | User creation, search, edit, status and role assignment | Duplicate username, invalid role, disabled account, unauthorized action |
+| PIM | Employee creation, search, edit, employee details | Required fields, duplicate employee ID, invalid values, cancel, filters, pagination |
+| Leave | Apply, view, approve, reject, cancel | Invalid date range, overlap, entitlement, partial day, permission boundaries |
+| Time | Attendance, clock events, timesheets | Duplicate/missing punches, invalid time, boundary dates, approval state |
+| Recruitment | Vacancies, candidates, stage transitions | Required fields, duplicate candidate, invalid email, attachment constraints |
+| Performance | Reviews, KPIs, goals, ratings | Missing rating, invalid values, workflow transition and access restrictions |
+| Directory | Employee search and profile view | No results, special characters, pagination, role visibility |
+| Cross-module | Navigation and connected workflows | Stale session, inconsistent state, responsive behavior, access leakage |
 
-### Release tiers
+### Authentication — target scenarios
 
-1. **PR smoke:** critical read-only checks, fast feedback.
-2. **Commit regression:** stable CRUD and workflows with isolated data.
-3. **Nightly extended:** negative paths, module breadth, cross-browser/API.
-4. **Pre-release:** tenant-specific full regression and exploratory sign-off.
+1. Login page loads and required controls are visible.
+2. Valid credentials route to the expected dashboard.
+3. Invalid username and invalid password produce safe validation feedback.
+4. Empty and whitespace-only input is handled correctly.
+5. Logout returns the user to an unauthenticated state.
+6. A protected route cannot be accessed after logout.
+7. Refresh behavior is consistent with the configured session policy.
+8. User permissions and visible modules match the assigned role.
+9. Session expiry and account lockout follow the tenant's documented policy.
+10. Password recovery is tested only where enabled and safe test mailboxes exist.
 
-## Quick start
+### PIM — target employee lifecycle
 
-### Requirements
+```mermaid
+flowchart LR
+    A["HR Admin Login"] --> B["Open PIM"]
+    B --> C["Add Employee"]
+    C --> D["Validate Required Data"]
+    D --> E["Save Employee"]
+    E --> F["Search Employee"]
+    F --> G["Open Employee Record"]
+    G --> H["Edit Details"]
+    H --> I["Reload and Verify"]
+    I --> J["Cleanup in Test Tenant"]
+```
 
-- Python 3.11+
-- Git
-- Access to an OrangeHRM environment
-- Allure CLI to render HTML reports (and its Java runtime requirement)
+Detailed test dimensions:
+- Required and optional fields.
+- Duplicate employee ID and uniqueness rules.
+- Search by employee name and employee ID.
+- Edit and persistence after page reload.
+- Leading/trailing spaces and supported special characters.
+- Maximum field lengths and invalid input.
+- Cancel/back behavior without unintended persistence.
+- Filters, reset filters, sorting, pagination and no-result states.
+- Role restrictions on viewing and editing employee details.
+- Delete confirmation and cleanup only in isolated test tenants.
 
-### Install
+### Leave — target approval lifecycle
+
+```mermaid
+sequenceDiagram
+    actor Employee
+    participant UI as OrangeHRM
+    actor Supervisor
+    Employee->>UI: Submit leave request
+    UI->>UI: Validate dates and entitlement
+    UI-->>Employee: Request submitted / pending
+    Supervisor->>UI: Review request
+    alt Approved
+        Supervisor->>UI: Approve request
+        UI-->>Employee: Approved status
+        UI->>UI: Recalculate leave balance
+    else Rejected
+        Supervisor->>UI: Reject with reason
+        UI-->>Employee: Rejected status
+    end
+    Employee->>UI: Review final request state
+```
+
+Detailed test dimensions:
+- Valid date range and leave type.
+- Start date after end date.
+- Past dates, holidays and non-working days according to policy.
+- Partial-day and half-day options where configured.
+- Overlapping pending/approved requests.
+- Available entitlement and boundary values.
+- Approver queue visibility and correct employee association.
+- Approve/reject state transitions and comments.
+- Employee cannot perform manager-only actions unless explicitly allowed.
+- Final status and leave balance consistency.
+- Cancellation and cancellation approval rules.
+
+### Admin, roles and access control
+
+A robust role-based access test is more than checking whether a menu is hidden.
+
+For every persona, verify:
+- Navigation visibility.
+- Direct URL access.
+- Allowed read/write actions.
+- Forbidden create/update/delete actions.
+- Access to records outside the user's permitted scope.
+- Behavior after role changes or account disablement.
+- Session invalidation where the tenant's policy requires it.
+
+Recommended personas: System Administrator, HR Administrator, Supervisor, Employee, Recruiter, and Hiring Manager. Actual role names and permissions must be confirmed from the tenant.
+
+### Time, Recruitment, Performance and Directory
+
+The extended module plan includes time boundaries and timesheet approval, candidate and vacancy lifecycle transitions, performance review completion rules, and directory search behavior. These tests depend on enabled modules, configured policies, and tenant data. Do not hard-code business rules such as working days, leave accrual, or review thresholds without confirming the environment configuration.
+
+---
+
+## 🧪 Test design, prioritization and execution strategy
+
+### Test pyramid
+
+```mermaid
+flowchart TB
+    E2E["E2E Business Journeys — Small, High Value"]
+    UI["UI Component / Page Tests — Focused"]
+    API["API / Service Tests — Broad Contract Coverage"]
+    UNIT["Unit / Data Validation — Fast Feedback"]
+    E2E --> UI --> API --> UNIT
+```
+
+The automation suite should not make every business rule an end-to-end browser test. Validate pure data transformations at unit level, service contracts at API level, page behavior at UI level, and a deliberately small set of critical cross-role journeys end to end.
+
+### Risk and priority model
+
+| Priority | Meaning | Examples |
+|---|---|---|
+| P0 / Critical | Data integrity, access control or core business workflow failure | Login, employee integrity, leave approval/balance, privilege escalation |
+| P1 / High | Major user capability broken | Employee CRUD, leave request submission, recruitment transitions |
+| P2 / Medium | Secondary workflow or edge behavior | Filters, pagination, optional fields, dashboard widgets |
+| P3 / Low | Cosmetic or low-impact behavior | Non-blocking display inconsistencies |
+
+### Execution layers
+
+| Suite | Trigger | Intent |
+|---|---|---|
+| Smoke | Pull request / deployment | Very fast, critical paths |
+| Regression | Main branch / release candidate | Stable business functionality |
+| Negative | PR and nightly | Invalid input and boundary validation |
+| API | PR and nightly | Contract and service behavior |
+| Extended E2E | Nightly / pre-release | Multi-role, multi-module workflows |
+| Destructive | Explicit opt-in only | Delete/cleanup validation in isolated tenants |
+
+### Marker conventions
+
+| Marker | Meaning |
+|---|---|
+| `smoke` | Critical fast validation |
+| `regression` | Functional regression |
+| `negative` | Invalid and boundary scenarios |
+| `api` | API-level tests |
+| `slow` | Long-running scenarios |
+| `destructive` | Mutates or deletes data; never default PR execution |
+
+---
+
+## ⚙️ Technology stack
+
+<div align="center">
+<img src="https://skillicons.dev/icons?i=python,github,githubactions,git,vscode&theme=dark" alt="Technology icons"/>
+</div>
+
+| Technology | Why it is used |
+|---|---|
+| Python 3.11+ | Readable automation code and ecosystem |
+| Playwright Python | Browser automation, contexts, tracing and robust locators |
+| pytest | Fixtures, markers, parametrization and test lifecycle |
+| Allure Pytest | Structured reporting, metadata, steps and attachments |
+| Pydantic Settings | Typed environment configuration |
+| python-dotenv | Local environment file loading |
+| Requests | API client foundation |
+| Faker | Unique synthetic test data |
+| GitHub Actions | CI execution and artifact retention |
+
+---
+
+## 🚀 Getting started
+
+### Prerequisites
+
+Install:
+- Python 3.11 or newer.
+- Git.
+- A browser supported by Playwright.
+- Access to an authorized OrangeHRM environment.
+- Allure Commandline for rendering HTML reports. The Allure CLI requires a compatible Java runtime; follow the current Allure installation documentation for your operating system.
+
+### Step 1 — Clone the repository
 
 ```bash
 git clone https://github.com/SanFlash/orangeHRM.git
 cd orangeHRM
-python -m venv .venv
+```
 
-# Windows PowerShell
+### Step 2 — Create a virtual environment
+
+**Windows PowerShell**
+```powershell
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
 
-# macOS / Linux
+**macOS / Linux**
+```bash
+python3.11 -m venv .venv
 source .venv/bin/activate
+```
 
+### Step 3 — Install dependencies and browser
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 playwright install chromium
 ```
 
-### Configure
+### Step 4 — Configure the environment
 
-Copy `.env.example` to `.env` and set credentials for your authorized test tenant. Never commit `.env` or production credentials.
+Copy the template:
+
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+
+```bash
+# macOS / Linux
+cp .env.example .env
+```
+
+Set values in your local `.env`:
 
 ```env
 ORANGEHRM_BASE_URL=https://opensource-demo.orangehrmlive.com
-ORANGEHRM_USERNAME=Admin
-ORANGEHRM_PASSWORD=replace-me
+ORANGEHRM_USERNAME=your_test_username
+ORANGEHRM_PASSWORD=your_test_password
+
 BROWSER=chromium
 HEADLESS=true
 SLOW_MO=0
 DEFAULT_TIMEOUT_MS=10000
+NAVIGATION_TIMEOUT_MS=30000
 ```
 
-The public demo is shared and mutable. Avoid destructive tests and parallel CRUD there; use a dedicated sandbox for full workflows.
+**Security requirements**
+- Never commit `.env`.
+- Never put passwords, cookies, tokens, or employee data in source code.
+- Use dedicated test identities and role-specific accounts.
+- Use GitHub Actions repository secrets for CI.
+- Do not run destructive tests against a shared public demo or production tenant.
 
-### Run
+### Step 5 — Execute the suite
 
 ```bash
-# All tests
+# Discover and run all tests
 pytest
 
-# Smoke and negative checks
-pytest -m "smoke or negative" -v
+# Run smoke checks
+pytest -m smoke -v
 
-# One test module
+# Run negative tests
+pytest -m negative -v
+
+# Run a specific module
 pytest tests/smoke/test_authentication.py -v
 
-# Visible browser (PowerShell)
-$env:HEADLESS="false"
-pytest -m smoke -s
-
-# macOS / Linux
-HEADLESS=false pytest -m smoke -s
+# Run with detailed output
+pytest -vv -s
 ```
 
-## Allure reporting
+### Step 6 — Run headed for debugging
 
-The pytest plugin writes raw result files into `allure-results/`.
+**PowerShell**
+```powershell
+$env:HEADLESS="false"
+pytest -m smoke -vv -s
+```
+
+**macOS / Linux**
+```bash
+HEADLESS=false pytest -m smoke -vv -s
+```
+
+---
+
+## 📊 Allure reporting & test observability
+
+Allure is the reporting layer for test outcomes, business labels, execution steps, and diagnostic attachments. It does not create test coverage by itself: tests must contain meaningful metadata and the run must produce real result files.
+
+### Generate raw results
 
 ```bash
 pytest --alluredir=allure-results --clean-alluredir
-allure serve allure-results
+```
 
-# Persistent HTML report
+### Open a live report
+
+```bash
+allure serve allure-results
+```
+
+### Generate a persistent HTML report
+
+```bash
 allure generate allure-results --clean -o allure-report
 allure open allure-report
 ```
 
-Allure steps explain the journey; labels classify the risk and feature. Screenshots are attached automatically for failures where a page is available. A meaningful report requires tests to run against a configured tenant—never publish fabricated pass counts or placeholder evidence.
+### Recommended Allure metadata
 
-## Diagnostics
+Every production-grade test should aim to include:
+- Epic: OrangeHRM.
+- Feature: module such as PIM, Leave, Admin or Recruitment.
+- Story: user story or business workflow.
+- Severity: critical, blocker, normal, minor or trivial.
+- Description: business purpose and preconditions.
+- Parameters: safe test data identifiers (never secrets).
+- Steps: concise, human-readable user actions.
+- Links: defect ID, test management ID, requirement ID where available.
 
-- **Screenshot:** attached on test failure.
-- **Trace:** configure Playwright tracing for retained-on-failure diagnostics; inspect with `playwright show-trace trace.zip`.
-- **Video:** enable browser-context recording for suites where video justifies the storage cost.
-- **Logs:** include test node ID and context; never log passwords, cookies, or authorization headers.
+### Evidence policy
 
-## Markers
+| Evidence | When | Why |
+|---|---|---|
+| Screenshot | Test failure | Visual state at failure |
+| Playwright trace | Failure / selected diagnostic runs | DOM snapshots, actions, network and timing investigation |
+| Video | Selected E2E suites | Visual replay of long workflows |
+| Logs | Every run | Correlation and technical context |
+| Allure metadata | Every test | Searchable quality history |
 
-| Marker | Purpose |
+**Current state:** screenshot and trace-on-failure hooks are included in the pytest fixture layer. Video recording is a planned enhancement and should be enabled selectively after balancing artifact size and execution cost. CI currently uploads raw Allure results; an HTML report is generated locally with the commands above. A CI-published HTML report/history workflow remains a future enhancement.
+
+### Understanding the report
+
+A useful Allure report should let an engineer answer:
+1. Which module and business story failed?
+2. Which step failed?
+3. Which browser, environment and build were used?
+4. Was the failure reproducible?
+5. Is it a product defect, test defect, data issue or environment issue?
+6. What screenshot/trace/log evidence supports the conclusion?
+7. What changed from the previous run?
+
+Never claim a test passed because it was skipped. Track skipped, flaky, retried and quarantined tests distinctly.
+
+---
+
+## 🔬 Engineering standards & quality gates
+
+### Locator strategy
+
+Preferred order:
+1. `get_by_role()` with accessible name.
+2. `get_by_label()` for form controls.
+3. `get_by_placeholder()` when stable and meaningful.
+4. `get_by_test_id()` where the application provides stable test IDs.
+5. CSS selectors for stable structural hooks only when semantic locators are unavailable.
+6. XPath only as a last resort.
+
+Avoid selectors based on generated CSS classes, volatile indexes, layout position, or long DOM ancestry.
+
+### Synchronization and waits
+
+- Prefer Playwright auto-waiting.
+- Assert a specific state such as visible, enabled, URL, or expected text.
+- Wait for the business-relevant response or UI state when appropriate.
+- Do not use fixed sleeps as a default synchronization strategy.
+- Treat network-idle as a tool, not a universal readiness condition; applications with polling may never become idle.
+
+### Test independence
+
+- Each test owns its browser context.
+- Tests create or reserve their own data.
+- Tests do not depend on ordering or shared global state.
+- Parallel execution is enabled only after data collisions are controlled.
+- Cleanup is safe, idempotent, and limited to records created by that test.
+
+### Flaky test management
+
+1. Capture trace and screenshot.
+2. Classify root cause: product, test code, environment, data, timing, or dependency.
+3. Reproduce locally and in CI.
+4. Fix the underlying synchronization or isolation problem.
+5. If quarantined, add an owner, defect link, reason and expiry.
+6. Report first-attempt failures even when a retry passes.
+
+Retries must never conceal product instability.
+
+### Security and privacy
+
+- Use synthetic data only.
+- Store secrets in environment variables or CI secret storage.
+- Never attach authentication headers, tokens, passwords, or sensitive records to Allure.
+- Test authorization with approved accounts and explicitly permitted environments.
+- Do not run security probes or destructive scenarios against systems without authorization.
+
+---
+
+## 🔁 CI/CD execution model
+
+The current GitHub Actions workflow:
+1. Checks out the repository.
+2. Installs Python 3.11.
+3. Installs Python requirements.
+4. Installs Chromium and OS dependencies.
+5. Runs smoke and negative tests.
+6. Uploads raw Allure results and available diagnostics, even when tests fail.
+
+### Configure GitHub Actions secrets
+
+In repository Settings → Secrets and variables → Actions, add:
+
+| Secret | Purpose |
 |---|---|
-| `smoke` | Critical fast validation |
-| `regression` | Functional regression coverage |
-| `negative` | Invalid and boundary scenarios |
-| `api` | API-level checks |
-| `slow` | Long-running workflows |
-| `destructive` | Mutates/deletes data; opt-in only |
+| `ORANGEHRM_BASE_URL` | Target tenant URL |
+| `ORANGEHRM_USERNAME` | Dedicated CI account |
+| `ORANGEHRM_PASSWORD` | Dedicated CI account password |
 
-## Engineering standards
+Without credentials, authenticated tests skip safely. The login page availability check and invalid-credential check can still run against the configured base URL.
 
-- Prefer accessible roles and labels; use CSS/XPath only when needed.
-- Avoid fixed sleeps; use Playwright auto-waiting and state assertions.
-- Keep page objects focused on UI mechanics and workflows focused on intent.
-- Generate unique data and perform cleanup where supported.
-- Tests must not depend on execution order.
-- Isolate browser contexts per test; parallelize only with safe data isolation.
-- Retries are diagnostic, not a cure for flaky tests.
-- Keep secrets in environment variables or GitHub Actions secrets.
-- Verify tenant-specific behavior before making it a blocking pipeline gate.
+### Recommended pipeline evolution
 
-## CI pipeline
+```mermaid
+flowchart TD
+    A["Pull Request"] --> B["Lint + Static Checks"]
+    B --> C["Smoke + Negative"]
+    C --> D{"Quality Gate"}
+    D -->|Pass| E["Merge"]
+    D -->|Fail| F["Evidence + Defect Triage"]
+    E --> G["Regression Suite"]
+    G --> H["Allure Report + Artifacts"]
+    H --> I["Nightly Extended / Cross Browser"]
+    I --> J["Release Readiness Review"]
+```
 
-GitHub Actions installs Python dependencies and Chromium, runs smoke and negative checks, then uploads Allure raw results and diagnostic artifacts. Configure repository secrets `ORANGEHRM_BASE_URL`, `ORANGEHRM_USERNAME`, and `ORANGEHRM_PASSWORD` for authenticated CI. Authenticated tests skip safely when credentials are absent.
+Future pipeline improvements:
+- Add Ruff and static typing checks.
+- Publish Allure HTML as a workflow artifact or Pages site.
+- Preserve report history between runs.
+- Add a separate nightly regression job.
+- Add a controlled Firefox/WebKit matrix.
+- Add concurrency controls and unique run-level data.
+- Add explicit opt-in workflow inputs for destructive suites.
+- Gate release promotion on critical test outcomes and reviewed exceptions.
 
-## Roadmap
+---
 
-- [x] Framework skeleton and environment configuration
-- [x] Playwright + pytest fixtures
-- [x] Page objects for login, dashboard, PIM, Leave navigation
-- [x] Allure integration and GitHub Actions
-- [x] Authentication and navigation smoke coverage
-- [ ] Tenant-verified PIM CRUD and validation matrix
-- [ ] Leave lifecycle and role-based authorization
-- [ ] Recruitment, Time, Performance, Directory modules
-- [ ] API contracts and UI/API consistency checks
-- [ ] Cross-browser, accessibility, and performance baselines
-- [ ] Publish real execution history from controlled test environment
+## 📈 Test governance and release criteria
 
-## Troubleshooting
+A release-quality automation suite should have measurable governance rather than a raw test count.
 
-| Symptom | Action |
+### Suggested release exit criteria
+
+- No open P0/Critical defects in core HR workflows.
+- Critical smoke suite passes on the target build.
+- High-risk access-control checks pass for all configured personas.
+- Leave state and entitlement calculations are verified against configured rules.
+- Employee create/edit/search behavior is verified with isolated data.
+- Failed, skipped, flaky and quarantined tests are reviewed.
+- Allure report and diagnostic artifacts are retained.
+- Known environment limitations are documented.
+- Manual exploratory testing is completed for high-risk changes.
+
+### Quality metrics to track
+
+| Metric | What it tells engineering |
+|---|---|
+| Pass rate | Stability of executed tests; show skipped separately |
+| First-attempt pass rate | Flakiness hidden by retries |
+| Automation coverage | Automated cases against approved case catalog |
+| Defect leakage | Issues found after release |
+| Mean time to diagnose | Quality of evidence and observability |
+| Flaky test rate | Reliability of the test platform |
+| Execution duration | Feedback speed and pipeline efficiency |
+| Critical path coverage | Confidence in core business journeys |
+
+Do not publish target percentages until the team has a trustworthy baseline and agreed measurement rules.
+
+---
+
+## 🧰 Troubleshooting
+
+| Symptom | Investigation / action |
 |---|---|
 | Browser executable missing | Run `playwright install chromium` |
-| Auth test skipped | Set username and password |
-| Selector timeout | Confirm tenant version, module permission, current labels |
-| Empty Allure report | Run pytest with `--alluredir=allure-results` |
-| Allure command missing | Install Allure CLI and add it to PATH |
-| Intermittent failures | Inspect trace and network before adding retries |
+| Module import error | Activate the virtual environment and install requirements |
+| Authentication test skipped | Configure both username and password |
+| Login selector timeout | Confirm target URL, current UI labels and tenant version |
+| Module navigation fails | Confirm account permissions and module availability |
+| Empty Allure report | Confirm pytest used `--alluredir=allure-results` |
+| Allure CLI not found | Install Allure Commandline and configure PATH |
+| Trace missing | Confirm the failure occurred during call phase and inspect test-results/traces |
+| CI auth tests skipped | Verify GitHub Actions secret names and repository scope |
+| Intermittent failure | Inspect trace, network, test data isolation and app response timing |
 
-## References
+---
 
-- [Playwright for Python](https://playwright.dev/python/docs/intro)
-- [pytest](https://docs.pytest.org/)
-- [Allure pytest integration](https://allurereport.org/docs/pytest/)
-- [OrangeHRM](https://www.orangehrm.com/)
+## 🗺️ Engineering roadmap
+
+### Phase 1 — Foundation
+- [x] Repository and layered project structure.
+- [x] Environment-based settings.
+- [x] Playwright browser/context/page fixtures.
+- [x] Login, Dashboard, PIM and Leave page object foundations.
+- [x] Authentication workflow.
+- [x] Initial authentication and navigation checks.
+- [x] Allure pytest integration.
+- [x] Screenshot and trace failure hooks.
+- [x] API client and Faker data factory foundations.
+- [x] GitHub Actions smoke pipeline.
+- [x] Detailed test strategy and case catalog.
+
+### Phase 2 — Core HR workflows
+- [ ] Complete PIM create/read/update/delete in an isolated tenant.
+- [ ] Field-level validations and boundary matrix.
+- [ ] Employee search, filters, sorting and pagination.
+- [ ] Complete Leave request, approval, rejection and cancellation lifecycle.
+- [ ] Verify entitlement and balance behavior from tenant policy.
+- [ ] Add admin user and role management workflows.
+- [ ] Add role-based access-control tests for each persona.
+
+### Phase 3 — Extended modules
+- [ ] Time and attendance workflows.
+- [ ] Recruitment vacancy and candidate lifecycle.
+- [ ] Performance review and KPI workflows.
+- [ ] Directory search and role visibility.
+- [ ] Cross-module data consistency scenarios.
+
+### Phase 4 — Enterprise observability
+- [ ] API contract tests based on documented tenant endpoints.
+- [ ] UI/API state consistency checks.
+- [ ] Allure environment metadata and executor metadata.
+- [ ] CI HTML report publishing and history retention.
+- [ ] Structured logs and run correlation IDs.
+- [ ] Video capture for selected end-to-end scenarios.
+
+### Phase 5 — Scale and release confidence
+- [ ] Firefox and WebKit validation.
+- [ ] Parallel execution after data isolation.
+- [ ] Responsive viewport suite.
+- [ ] Accessibility baseline.
+- [ ] Performance baseline and trend analysis.
+- [ ] Release quality gates and defect traceability.
+
+---
+
+## 📚 Engineering references
+
+- [Playwright Python documentation](https://playwright.dev/python/docs/intro)
+- [Playwright best practices](https://playwright.dev/docs/best-practices)
+- [pytest documentation](https://docs.pytest.org/)
+- [Allure pytest documentation](https://allurereport.org/docs/pytest/)
+- [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)
+- [OrangeHRM official website](https://www.orangehrm.com/)
+- [OrangeHRM public demo](https://opensource-demo.orangehrmlive.com/)
+
+---
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&height=90&color=0:06b6d4,50:2563eb,100:7c3aed&text=QUALITY%20IS%20ENGINEERED&fontColor=ffffff&fontSize=22&animation=twinkling" width="100%" />
-  <sub>Built for maintainability, observability, and trustworthy test evidence.</sub>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=115&color=0:071426,35:0E7490,70:4338CA,100:7E22CE&text=QUALITY%20IS%20ENGINEERED&fontColor=FFFFFF&fontSize=25&animation=twinkling" width="100%" alt="Animated quality engineering footer"/>
+
+**Build for trust. Automate for scale. Diagnose with evidence.**
+
+<sub>OrangeHRM Quality Engineering · Playwright Python · pytest · Allure</sub>
+
 </div>
