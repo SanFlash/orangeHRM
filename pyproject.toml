@@ -1,0 +1,17 @@
+[project]
+name = "orangehrm-quality-engineering"
+version = "0.1.0"
+description = "Playwright Python automation framework for OrangeHRM"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "smoke: critical fast validation",
+  "regression: functional regression coverage",
+  "negative: invalid and boundary scenarios",
+  "api: API-level tests",
+  "slow: long-running scenarios",
+  "destructive: mutates or deletes tenant data; opt-in only",
+]
