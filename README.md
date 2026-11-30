@@ -817,3 +817,77 @@ Do not publish target percentages until the team has a trustworthy baseline and 
 <sub>OrangeHRM Quality Engineering · Playwright Python · pytest · Allure</sub>
 
 </div>
+
+
+---
+
+## 🧱 Expanded enterprise repository layout
+
+The repository now includes dedicated locations for additional automation disciplines. A folder being present means the architecture is prepared for that capability; it does **not** mean the corresponding tests or integrations are already implemented.
+
+```text
+orangeHRM/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/
+├── config/                         # Environment and logging configuration
+├── framework/
+│   ├── api/                         # HTTP client and API adapters
+│   ├── assertions/                  # Domain-level reusable assertions
+│   ├── components/                  # Reusable UI widgets
+│   ├── core/                        # Base page and framework primitives
+│   ├── data/                        # Data factories
+│   ├── drivers/                     # Browser and context policies
+│   ├── observability/               # Logs, traces and diagnostics
+│   ├── pages/
+│   │   └── modules/                 # Module-specific page object expansion
+│   ├── reporting/                   # Allure metadata and attachments
+│   ├── security/                    # Safe security test helpers
+│   ├── services/                    # Service and integration clients
+│   ├── utils/                       # Shared utilities
+│   └── workflows/                   # Business journey orchestration
+├── tests/
+│   ├── accessibility/
+│   ├── api/
+│   ├── contract/
+│   ├── e2e/
+│   │   └── modules/
+│   ├── integration/
+│   ├── performance/
+│   ├── security/
+│   ├── smoke/
+│   ├── unit/
+│   └── visual/
+├── test_data/
+│   ├── factories/
+│   ├── files/
+│   └── schemas/
+├── fixtures/                        # Shared static fixtures
+├── scripts/                         # Local and CI helper scripts
+├── docker/                          # Container execution assets
+├── docs/
+│   ├── architecture/
+│   ├── decisions/
+│   ├── runbooks/
+│   └── test-plans/
+├── artifacts/                       # Runtime evidence (not source-controlled)
+├── logs/                            # Runtime logs (not source-controlled)
+└── reports/                         # Generated reports (not source-controlled)
+```
+
+### Folder ownership rules
+
+| Area | Owns | Must not own |
+|---|---|---|
+| `tests/` | Scenario intent, test assertions and markers | Reusable low-level selectors |
+| `framework/pages/` | Page locators and page interactions | Cross-module business orchestration |
+| `framework/workflows/` | Multi-page business journeys | Browser lifecycle configuration |
+| `framework/services/` and `api/` | HTTP and service integration | UI selectors |
+| `framework/components/` | Reusable UI widgets | Test-specific assertions |
+| `framework/assertions/` | Shared domain expectations | Test data creation |
+| `test_data/` | Synthetic data, schemas and upload fixtures | Secrets or real employee records |
+| `framework/reporting/` and `observability/` | Diagnostics and evidence | Business test scenarios |
+| `docs/` | Architecture, runbooks, plans and decisions | Runtime output |
+
+**Important:** `artifacts/`, `logs/`, and `reports/` are runtime output locations. Keep generated files out of Git unless a specific small baseline or reference artifact is intentionally reviewed and versioned.
